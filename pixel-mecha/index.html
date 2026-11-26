@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070510">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23070510'/%3E%3Cpath d='M3 5h10v7H3z' fill='%233bc9ff'/%3E%3Cpath d='M4 7h8v3H4z' fill='%23ff436b'/%3E%3Cpath d='M5 8h2v1H5zm4 0h2v1H9z' fill='%23eaf8ff'/%3E%3C/svg%3E">
+  <title>MECHA DUEL // 像素机甲对战</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-glyph" aria-hidden="true"></span>
+        <div class="brand-copy">
+          <span class="brand-title">MECHA DUEL</span>
+          <span class="brand-sub">PIXEL COMBAT SIMULATOR / 01</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="online"><i></i> LOCAL LINK</span>
+        <button id="soundBtn" class="chip-btn" type="button" aria-label="切换音效">SFX ON</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="cabinet">
+        <div class="cabinet-top">
+          <span>ARCADE UNIT · MD-01</span>
+          <span class="cabinet-leds" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>V 1.0.0</span>
+        </div>
+
+        <div class="screen" id="screen">
+          <canvas id="game" width="640" height="360" aria-label="像素机甲对战游戏画面"></canvas>
+          <div class="scanlines" aria-hidden="true"></div>
+          <div class="screen-vignette" aria-hidden="true"></div>
+          <div class="screen-glare" aria-hidden="true"></div>
+
+          <section class="overlay start-overlay" id="startScreen">
+            <div class="start-inner">
+              <p class="eyebrow"><span></span> ARCADE PROTOCOL 001 <span></span></p>
+              <h1 class="logo">
+                <span class="logo-main">MECHA</span>
+                <span class="logo-accent">DUEL</span>
+              </h1>
+              <p class="tagline">像素机甲 · 一对一能量决斗</p>
+
+              <div class="mode-buttons">
+                <button class="btn btn-primary" data-mode="cpu" type="button">
+                  <span class="btn-key">ENTER</span>
+                  <span class="btn-copy"><b>单人对战</b><small>VS CPU</small></span>
+                </button>
+                <button class="btn btn-secondary" data-mode="pvp" type="button">
+                  <span class="btn-key">2</span>
+                  <span class="btn-copy"><b>本地双人</b><small>2P LOCAL</small></span>
+                </button>
+              </div>
+            </div>
+            <div class="insert-coin">INSERT COIN <i>▮</i></div>
+          </section>
+
+          <section class="overlay result-overlay hidden" id="resultScreen">
+            <div class="result-card">
+              <p class="eyebrow"><span></span> MATCH REPORT <span></span></p>
+              <p class="result-kicker" id="resultKicker">SYSTEM MESSAGE</p>
+              <h2 class="result-title" id="resultTitle">P1 WINS</h2>
+              <p class="result-sub" id="resultSub">雷霆-01 击破了对手</p>
+              <div class="result-stats">
+                <div><span>剩余装甲</span><b id="statHp">--</b></div>
+                <div><span>战斗用时</span><b id="statTime">--</b></div>
+                <div><span>承受伤害</span><b id="statDmg">--</b></div>
+              </div>
+              <div class="mode-buttons">
+                <button class="btn btn-primary" id="rematchBtn" type="button">
+                  <span class="btn-key">R</span>
+                  <span class="btn-copy"><b>再来一局</b><small>REMATCH</small></span>
+                </button>
+                <button class="btn btn-ghost" id="menuBtn" type="button">
+                  <span class="btn-key">ESC</span>
+                  <span class="btn-copy"><b>返回标题</b><small>MAIN MENU</small></span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="cabinet-bottom">
+          <div class="cabinet-stripes" aria-hidden="true"></div>
+          <span>ENERGY BLADE / PULSE CANNON / ION SHIELD</span>
+          <span class="cabinet-serial">MD—01 · 2088</span>
+        </div>
+      </div>
+
+      <section class="control-deck" aria-label="操作说明">
+        <div class="control-player p1">
+          <div class="control-head"><span class="tag">P1</span><b>THUNDER-01</b><em>雷霆</em></div>
+          <div class="keys">
+            <span><kbd>A</kbd><kbd>D</kbd> 移动</span>
+            <span><kbd>W</kbd> 跳跃</span>
+            <span><kbd>J</kbd> 光刃</span>
+            <span><kbd>K</kbd> 脉冲炮</span>
+            <span><kbd>L</kbd> 护盾</span>
+          </div>
+        </div>
+        <div class="control-divider" aria-hidden="true"><span>VS</span></div>
+        <div class="control-player p2">
+          <div class="control-head"><span class="tag">P2</span><b>CRIMSON-02</b><em>赤焰</em></div>
+          <div class="keys">
+            <span><kbd>←</kbd><kbd>→</kbd> 移动</span>
+            <span><kbd>↑</kbd> 跳跃</span>
+            <span><kbd>1</kbd> 光刃</span>
+            <span><kbd>2</kbd> 脉冲炮</span>
+            <span><kbd>3</kbd> 护盾</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>PROCEDURAL PIXEL ART · NO EXTERNAL SPRITES</span>
+      <span class="footer-right">BUILD 2088.11 · KEYBOARD REQUIRED</span>
+    </footer>
+  </div>
+
+  <script src="js/font.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/mech-art.js"></script>
+  <script src="js/fighter.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
